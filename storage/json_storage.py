@@ -5,6 +5,7 @@ from models.book_record import BookRecord
 
 BOOKS_FILE = Path(__file__).resolve().parent.parent / "db" / "books.json"
 
+
 def is_db_empty() -> bool:
     try:
         content = BOOKS_FILE.read_text(encoding="utf-8")
@@ -28,26 +29,29 @@ def initalize_db(book_records: list[BookRecord]) -> None:
         books_file.write("\n")
 
 
+def add_book(book_recode: BookRecord):
+    with open(BOOKS_FILE, "r", encoding="utf-8") as books_file:
+        data = json.load(books_file)
+        data.append(book_recode)
+    with open(BOOKS_FILE, "w", encoding="utf-8") as books_file:
+        json.dump(data, books_file, indent=4, ensure_ascii=False)
+
+
 def get_all_books():
-	with open(BOOKS_FILE, "r", encoding="utf-8") as books_file:
-		print(f"Placeholder: get all books from {books_file.name}")
-
-
-def add_book():
-	with open(BOOKS_FILE, "r", encoding="utf-8") as books_file:
-		print(f"Placeholder: add a book using {books_file.name}")
+    with open(BOOKS_FILE, "r", encoding="utf-8") as books_file:
+        print(f"Placeholder: get all books from {books_file.name}")
 
 
 def search_books():
-	with open(BOOKS_FILE, "r", encoding="utf-8") as books_file:
-		print(f"Placeholder: search books in {books_file.name}")
+    with open(BOOKS_FILE, "r", encoding="utf-8") as books_file:
+        print(f"Placeholder: search books in {books_file.name}")
 
 
 def update_book():
-	with open(BOOKS_FILE, "r", encoding="utf-8") as books_file:
-		print(f"Placeholder: update a book in {books_file.name}")
+    with open(BOOKS_FILE, "r", encoding="utf-8") as books_file:
+        print(f"Placeholder: update a book in {books_file.name}")
 
 
 def delete_book():
-	with open(BOOKS_FILE, "r", encoding="utf-8") as books_file:
-		print(f"Placeholder: delete a book from {books_file.name}")
+    with open(BOOKS_FILE, "r", encoding="utf-8") as books_file:
+        print(f"Placeholder: delete a book from {books_file.name}")

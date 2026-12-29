@@ -1,3 +1,4 @@
+from decimal import Decimal
 from uuid import uuid4
 
 from exceptions.custom_exceptions import ScrapingError
@@ -19,8 +20,7 @@ def main():
             print("Initializing the database with books from 2 pages...")
             scraped_books = BookScraper().scrape(max_pages=2)
             records = [
-                Book(book_id=str(uuid4()), **book).to_dict()
-                for book in scraped_books
+                Book(book_id=str(uuid4()), **book).to_dict() for book in scraped_books
             ]
             json_storage.initalize_db(records)
             print(f"Saved {len(records)} books to the database.")
@@ -47,7 +47,26 @@ def main():
             case "1":
                 print("Scrape Books selected.")
             case "2":
-                add_book()
+                book_id = str(uuid4())
+                title = input("Enter the book title: ")
+                price = Decimal(input("Enter the book price: "))
+                currency = "LKR"
+                print("Enter 1 for InStock 0 for OutofStock")
+                availability_index = input("Enter the books availability: ").strip()
+                availability = (
+                    "In stock" if availability_index == "1" else "Out of stock"
+                )
+                source_url = input("Enter the book source_url: ").strip()
+                book = Book(
+                    book_id=book_id,
+                    title=title,
+                    price=price,
+                    currency=currency,
+                    availability=availability,
+                    source_url=source_url or None,
+                )
+
+                add_book(book)
             case "3":
                 view_all_books()
             case "4":
