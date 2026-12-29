@@ -1,3 +1,7 @@
+from uuid import uuid4
+
+from exceptions.custom_exceptions import ScrapingError
+from models.book import Book
 from services.inventory import (
     add_book,
     delete_book,
@@ -5,9 +9,25 @@ from services.inventory import (
     update_book,
     view_all_books,
 )
+from services.scraper import BookScraper
+from storage import json_storage
 
 
 def main():
+    try:
+        if json_storage.is_db_empty():
+            print("Initializing the database with books from 2 pages...")
+            scraped_books = BookScraper().scrape(max_pages=2)
+            records = [
+                Book(book_id=str(uuid4()), **book).to_dict()
+                for book in scraped_books
+            ]
+            json_storage.initalize_db(records)
+            print(f"Saved {len(records)} books to the database.")
+    except (ScrapingError, OSError, ValueError, TypeError) as error:
+        print(f"Failed to initialize the database: {error}")
+        return
+
     while True:
         print("=" * 40)
         print("       SMART BOOK PRICE TRACKER")

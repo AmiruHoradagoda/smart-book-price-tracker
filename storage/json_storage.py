@@ -1,7 +1,31 @@
+import json
 from pathlib import Path
 
+from models.book_record import BookRecord
 
 BOOKS_FILE = Path(__file__).resolve().parent.parent / "db" / "books.json"
+
+def is_db_empty() -> bool:
+    try:
+        content = BOOKS_FILE.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return True
+
+    if not content.strip():
+        return True
+
+    records = json.loads(content)
+    if not isinstance(records, list):
+        raise TypeError("The books database must contain a JSON list.")
+
+    return not records
+
+
+def initalize_db(book_records: list[BookRecord]) -> None:
+    BOOKS_FILE.parent.mkdir(parents=True, exist_ok=True)
+    with BOOKS_FILE.open("w", encoding="utf-8") as books_file:
+        json.dump(book_records, books_file, indent=4, ensure_ascii=False)
+        books_file.write("\n")
 
 
 def get_all_books():
