@@ -85,7 +85,12 @@ def main():
                     view_all_books(page, page_size)
 
             case "4":
-                search_books()
+                search_title = input("Search text : ")
+                searched_books = search_books(search_title)
+                if not searched_books:
+                    print("No books found.")
+                for book in searched_books:
+                    print(book)
             case "5":
                 update_book()
             case "6":

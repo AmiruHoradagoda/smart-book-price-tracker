@@ -33,9 +33,9 @@ def view_all_books(page, page_size=10):
     return total_pages
 
 
-def search_books():
-    json_storage.search_books()
-    print("Search Books selected.")
+def search_books(title: str):
+    filtered_brecodes = json_storage.search_books(title)
+    return [Book.from_dict(brecode) for brecode in filtered_brecodes]
 
 
 def update_book():

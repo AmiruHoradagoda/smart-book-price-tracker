@@ -46,9 +46,13 @@ def get_all_books() -> list[BookRecord]:
     return book_records
 
 
-def search_books():
-    with open(BOOKS_FILE, "r", encoding="utf-8") as books_file:
-        print(f"Placeholder: search books in {books_file.name}")
+def search_books(title: str) -> list[BookRecord]:
+    book_records = get_all_books()
+    resuts: list[BookRecord] = []
+    for brecode in book_records:
+        if title.lower() in brecode["title"].lower():
+            resuts.append(brecode)
+    return resuts
 
 
 def update_book():
