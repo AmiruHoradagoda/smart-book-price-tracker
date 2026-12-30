@@ -68,7 +68,22 @@ def main():
 
                 add_book(book)
             case "3":
-                view_all_books()
+                page = 1
+                page_size = 10
+                total_pages = view_all_books(page, page_size)
+                while total_pages > 0:
+                    choice = input("Enter your choise: ").strip().upper()
+                    match choice:
+                        case "N":
+                            page += 1
+                        case "P":
+                            page -= 1
+                        case "Q":
+                            break
+                        case _:
+                            print("Invalid choise")
+                    view_all_books(page, page_size)
+
             case "4":
                 search_books()
             case "5":

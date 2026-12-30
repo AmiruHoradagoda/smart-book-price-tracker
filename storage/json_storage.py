@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from typing import cast
 
 from models.book_record import BookRecord
 
@@ -37,9 +38,12 @@ def add_book(book_recode: BookRecord):
         json.dump(data, books_file, indent=4, ensure_ascii=False)
 
 
-def get_all_books():
+def get_all_books() -> list[BookRecord]:
     with open(BOOKS_FILE, "r", encoding="utf-8") as books_file:
-        print(f"Placeholder: get all books from {books_file.name}")
+        data = json.load(books_file)
+    book_records = cast(list[BookRecord], data)
+
+    return book_records
 
 
 def search_books():
