@@ -84,13 +84,12 @@ def main():
         print("=" * 40)
         print("       SMART BOOK PRICE TRACKER")
         print("=" * 40)
-        print("\n 1. Scrape Books")
-        print(" 2. Add Book")
-        print(" 3. View All Books")
-        print(" 4. Search Books")
-        print(" 5. Update Book")
-        print(" 6. Delete Book")
-        print(" 7. generate report")
+        print("\n 1. Add Book")
+        print(" 2. View All Books")
+        print(" 3. Search Books")
+        print(" 4. Update Book")
+        print(" 5. Delete Book")
+        print(" 6. Generate Report")
         print(" 0. Exit")
         print("\n" + "=" * 40)
 
@@ -98,8 +97,6 @@ def main():
 
         match choice:
             case "1":
-                print("Scrape Books selected.")
-            case "2":
                 try:
                     book_id = str(uuid4())
                     title = input("Enter the book title: ")
@@ -135,7 +132,7 @@ def main():
                 except OSError as error:
                     print(f"Failed to save the book: {error}")
 
-            case "3":
+            case "2":
                 try:
                     page = 1
                     page_size = 10
@@ -161,7 +158,7 @@ def main():
                 except OSError as error:
                     print(f"Failed to read the books database: {error}")
 
-            case "4":
+            case "3":
                 search_title = input("Search text: ").strip()
                 if not search_title:
                     print("Enter a title to search.")
@@ -185,7 +182,7 @@ def main():
                 except OSError as error:
                     print(f"Failed to search the books database: {error}")
 
-            case "5":
+            case "4":
                 book_id = input("Enter the book id: ").strip()
                 try:
                     book = get_book_byId(book_id)
@@ -235,7 +232,7 @@ def main():
                     print(f"Invalid book details: {error}")
                 except OSError as error:
                     print(f"Failed to read or update the book: {error}")
-            case "6":
+            case "5":
                 book_id = input("Enter the book id: ").strip()
                 try:
                     book = delete_book(book_id)
@@ -250,7 +247,7 @@ def main():
                     print(error)
                 except OSError as error:
                     print(f"Failed to delete book: {error}")
-            case "7":
+            case "6":
                 export_report()
             case "0":
                 print("Exiting...")
