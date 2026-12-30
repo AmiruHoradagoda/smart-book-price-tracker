@@ -25,7 +25,7 @@ class Book:
         self._source_url = source_url
 
     def __str__(self) -> str:
-        return f"{self.title} | {self.currency} {self.price} | {self.availability}"
+        return f"{self.id}| {self.title} | {self.currency} {self.price} | {self.availability}"
 
     def __eq__(self, other: object) -> bool:
         if not isinstance(other, Book):

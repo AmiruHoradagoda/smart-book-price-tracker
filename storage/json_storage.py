@@ -46,6 +46,16 @@ def get_all_books() -> list[BookRecord]:
     return book_records
 
 
+def get_book_byId(book_id: str) -> BookRecord | None:
+    with open(BOOKS_FILE, "r", encoding="utf-8") as books_file:
+        data = json.load(books_file)
+    book_records = cast(list[BookRecord], data)
+
+    for brecord in book_records:
+        if brecord["id"] == book_id:
+            return brecord
+
+
 def search_books(title: str) -> list[BookRecord]:
     book_records = get_all_books()
     resuts: list[BookRecord] = []
@@ -55,9 +65,15 @@ def search_books(title: str) -> list[BookRecord]:
     return resuts
 
 
-def update_book():
+def update_book(book_id: str, update_book: BookRecord):
     with open(BOOKS_FILE, "r", encoding="utf-8") as books_file:
-        print(f"Placeholder: update a book in {books_file.name}")
+        data = json.load(books_file)
+    book_records = cast(list[BookRecord], data)
+    for index, brecode in enumerate(book_records):
+        if brecode["id"] == book_id:
+            book_records[index] = update_book
+    with open(BOOKS_FILE, "w", encoding="utf-8") as books_file:
+        json.dump(book_records, books_file, indent=4, ensure_ascii=False)
 
 
 def delete_book():

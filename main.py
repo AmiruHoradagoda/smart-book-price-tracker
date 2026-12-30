@@ -6,6 +6,7 @@ from models.book import Book
 from services.inventory import (
     add_book,
     delete_book,
+    get_book_byId,
     search_books,
     update_book,
     view_all_books,
@@ -49,10 +50,14 @@ def main():
             case "2":
                 book_id = str(uuid4())
                 title = input("Enter the book title: ")
-                price = Decimal(input("Enter the book price: "))
+                price = Decimal(input("Enter the book price: ").strip())
                 currency = "LKR"
-                print("Enter 1 for InStock 0 for OutofStock")
-                availability_index = input("Enter the books availability: ").strip()
+                availability_index = input(
+                    "Availability (1 = In stock, 0 = Out of stock): "
+                ).strip()
+                if availability_index not in {"0", "1"}:
+                    print("Availability must be 1 or 0.")
+                    continue
                 availability = (
                     "In stock" if availability_index == "1" else "Out of stock"
                 )
@@ -85,14 +90,52 @@ def main():
                     view_all_books(page, page_size)
 
             case "4":
-                search_title = input("Search text : ")
+                search_title = input("Search text : ").strip()
                 searched_books = search_books(search_title)
                 if not searched_books:
                     print("No books found.")
                 for book in searched_books:
                     print(book)
             case "5":
-                update_book()
+                book_id = input("Enter the book id: ").strip()
+                book = get_book_byId(book_id)
+                if not book:
+                    print("Can't find the book")
+                    continue
+                print("Current book record:", book)
+                print(
+                    "Leave blank to keep a value. Use 'null' to clear feilds(only soure url allowd to null)."
+                )
+                title = input("Enter the book title: ").strip() or book.title
+                price_text = input("Enter the book price: ").strip()
+                price = Decimal(price_text) if price_text else book.price
+                availability_index = input(
+                    "Availability (1 = In stock, 0 = Out of stock): "
+                ).strip()
+
+                availability = book.availability
+                if availability_index == "1":
+                    availability = "In stock"
+                elif availability_index == "0":
+                    availability = "Out of stock"
+                elif availability_index:
+                    print("Invalid availability.")
+                    continue
+                source_url_text = input("Enter the book source URL: ").strip()
+                source_url = book.source_url
+                if source_url_text.lower() == "null":
+                    source_url = None
+                elif source_url_text:
+                    source_url = source_url_text
+                updated_book = Book(
+                    book_id=book_id,
+                    title=title,
+                    price=price,
+                    currency=book.currency,
+                    availability=availability,
+                    source_url=source_url,
+                )
+                update_book(book_id, updated_book)
             case "6":
                 delete_book()
             case "0":

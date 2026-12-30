@@ -11,7 +11,7 @@ def add_book(book: Book):
         print(f"Something went wrong\nerror: {error}")
 
 
-def view_all_books(page, page_size=10):
+def view_all_books(page, page_size=10) -> int:
     books = [Book.from_dict(recode) for recode in json_storage.get_all_books()]
     total_books = len(books)
     total_pages = (total_books + page_size - 1) // page_size
@@ -33,13 +33,20 @@ def view_all_books(page, page_size=10):
     return total_pages
 
 
+def get_book_byId(book_id: str) -> Book | None:
+    brecord = json_storage.get_book_byId(book_id)
+    if brecord is None:
+        return None
+    return Book.from_dict(brecord)
+
+
 def search_books(title: str):
     filtered_brecodes = json_storage.search_books(title)
     return [Book.from_dict(brecode) for brecode in filtered_brecodes]
 
 
-def update_book():
-    json_storage.update_book()
+def update_book(book_id: str, update_book: Book):
+    json_storage.update_book(book_id, update_book.to_dict())
     print("Update Book selected.")
 
 
