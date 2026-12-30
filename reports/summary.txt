@@ -1,0 +1,6 @@
+BOOK INVENTORY REPORT
+========================================
+Total Books: 40
+Cheapest Book: acc0bbb0-719f-4795-8f2e-27b5c7cbedd1| In Her Wake | LKR 5476.88 | In stock
+Most Expensive Book: 29b29fcb-182a-4b55-a4c3-d15bed4997cc| Our Band Could Be Your Life: Scenes from the American Indie Underground, 1981-1991 | LKR 24419.88 | In stock
+Average Price: LKR 14911.59

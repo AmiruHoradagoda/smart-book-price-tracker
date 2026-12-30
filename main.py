@@ -90,6 +90,7 @@ def main():
         print(" 4. Search Books")
         print(" 5. Update Book")
         print(" 6. Delete Book")
+        print(" 7. generate report")
         print(" 0. Exit")
         print("\n" + "=" * 40)
 
