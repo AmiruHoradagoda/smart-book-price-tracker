@@ -111,12 +111,29 @@ def main():
                     print(f"Failed to read the books database: {error}")
 
             case "4":
-                search_title = input("Search text : ").strip()
-                searched_books = search_books(search_title)
-                if not searched_books:
-                    print("No books found.")
-                for book in searched_books:
-                    print(book)
+                search_title = input("Search text: ").strip()
+                if not search_title:
+                    print("Enter a title to search.")
+                    continue
+
+                try:
+                    searched_books = search_books(search_title)
+
+                    if not searched_books:
+                        print("No books found.")
+
+                    for book in searched_books:
+                        print(book)
+
+                except JSONDecodeError:
+                    print("The books database contains invalid JSON.")
+                except InvalidOperation:
+                    print("A matching book contains an invalid price.")
+                except (ValueError, TypeError, KeyError) as error:
+                    print(f"Invalid book data: {error}")
+                except OSError as error:
+                    print(f"Failed to search the books database: {error}")
+
             case "5":
                 book_id = input("Enter the book id: ").strip()
                 book = get_book_byId(book_id)

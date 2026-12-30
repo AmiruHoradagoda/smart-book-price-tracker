@@ -11,6 +11,9 @@ def add_book(book: Book):
 def view_all_books(page, page_size=10) -> int:
     books = [Book.from_dict(recode) for recode in json_storage.get_all_books()]
     total_books = len(books)
+    if total_books == 0:
+        print("No books found.")
+        return 0
     total_pages = (total_books + page_size - 1) // page_size
 
     start = (page - 1) * page_size
