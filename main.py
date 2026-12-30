@@ -8,6 +8,7 @@ from exporters.base_exporter import BaseExporter
 from exporters.csv_exporter import CsvExporter
 from exporters.text_exporter import TextExporter
 from models.book import Book
+from services.currency_converter import convet_to_local
 from services.inventory import (
     add_book,
     delete_book,
@@ -20,6 +21,8 @@ from services.inventory import (
 from services.report import generate_summary
 from services.scraper import BookScraper
 from storage import json_storage
+
+LOCAL_CURENCY_TYPE = "LKR"
 
 
 def export_report() -> None:
@@ -63,9 +66,14 @@ def main():
         if json_storage.is_db_empty():
             print("Initializing the database with books from 2 pages...")
             scraped_books = BookScraper().scrape(max_pages=2)
-            records = [
-                Book(book_id=str(uuid4()), **book).to_dict() for book in scraped_books
-            ]
+            records = []
+            for scraped_book in scraped_books:
+                if scraped_book["currency"] != LOCAL_CURENCY_TYPE:
+                    scraped_book["price"] = convet_to_local(
+                        scraped_book["price"], LOCAL_CURENCY_TYPE
+                    )
+                    scraped_book["currency"] = LOCAL_CURENCY_TYPE
+                records.append(Book(book_id=str(uuid4()), **scraped_book).to_dict())
             json_storage.initalize_db(records)
             print(f"Saved {len(records)} books to the database.")
     except (ScrapingError, OSError, ValueError, TypeError) as error:

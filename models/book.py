@@ -14,7 +14,7 @@ class Book:
         title: str,
         price: Decimal,
         availability: str,
-        currency: str = "GBP",
+        currency: str,
         source_url: str | None = None,
     ):
         self._id = book_id
