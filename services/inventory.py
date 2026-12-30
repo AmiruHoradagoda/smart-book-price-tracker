@@ -47,9 +47,8 @@ def search_books(title: str):
 
 def update_book(book_id: str, update_book: Book):
     json_storage.update_book(book_id, update_book.to_dict())
-    print("Update Book selected.")
 
 
-def delete_book():
-    json_storage.delete_book()
-    print("Delete Book selected.")
+def delete_book(book_id: str):
+    deleted_book = json_storage.delete_book(book_id)
+    return Book.from_dict(deleted_book)

@@ -137,7 +137,12 @@ def main():
                 )
                 update_book(book_id, updated_book)
             case "6":
-                delete_book()
+                book_id = input("Enter the book id: ").strip()
+                try:
+                    book = delete_book(book_id)
+                    print(f"{book} is deleted sucessfully...")
+                except (ValueError, OSError) as error:
+                    print(f"Failed to delete book: {error}")
             case "0":
                 print("Exiting...")
                 break

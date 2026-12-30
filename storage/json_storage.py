@@ -47,9 +47,8 @@ def get_all_books() -> list[BookRecord]:
 
 
 def get_book_byId(book_id: str) -> BookRecord | None:
-    with open(BOOKS_FILE, "r", encoding="utf-8") as books_file:
-        data = json.load(books_file)
-    book_records = cast(list[BookRecord], data)
+
+    book_records = get_all_books()
 
     for brecord in book_records:
         if brecord["id"] == book_id:
@@ -66,9 +65,7 @@ def search_books(title: str) -> list[BookRecord]:
 
 
 def update_book(book_id: str, update_book: BookRecord):
-    with open(BOOKS_FILE, "r", encoding="utf-8") as books_file:
-        data = json.load(books_file)
-    book_records = cast(list[BookRecord], data)
+    book_records = get_all_books()
     for index, brecode in enumerate(book_records):
         if brecode["id"] == book_id:
             book_records[index] = update_book
@@ -76,6 +73,12 @@ def update_book(book_id: str, update_book: BookRecord):
         json.dump(book_records, books_file, indent=4, ensure_ascii=False)
 
 
-def delete_book():
-    with open(BOOKS_FILE, "r", encoding="utf-8") as books_file:
-        print(f"Placeholder: delete a book from {books_file.name}")
+def delete_book(book_id: str) -> BookRecord:
+    book_records = get_all_books()
+    for index, brecorde in enumerate(book_records):
+        if brecorde["id"] == book_id:
+            deleted_book = book_records.pop(index)
+        with open(BOOKS_FILE, "w", encoding="utf-8") as books_file:
+            json.dump(book_records, books_file, indent=4, ensure_ascii=False)
+        return deleted_book
+    raise ValueError(f"Book not found: {book_id}")
