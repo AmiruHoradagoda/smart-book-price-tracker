@@ -136,47 +136,54 @@ def main():
 
             case "5":
                 book_id = input("Enter the book id: ").strip()
-                book = get_book_byId(book_id)
-                if not book:
-                    print("Can't find the book")
-                    continue
-                print("Current book record:", book)
-                print(
-                    "Leave blank to keep a value. Use 'null' to clear feilds(only soure url allowd to null)."
-                )
-                title = input("Enter the book title: ").strip() or book.title
-                price_text = input("Enter the book price: ").strip()
-                price = Decimal(price_text) if price_text else book.price
-                availability_index = input(
-                    "Availability (1 = In stock, 0 = Out of stock): "
-                ).strip()
-
-                availability = book.availability
-                if availability_index == "1":
-                    availability = "In stock"
-                elif availability_index == "0":
-                    availability = "Out of stock"
-                elif availability_index:
-                    print("Invalid availability.")
-                    continue
-                source_url_text = input("Enter the book source URL: ").strip()
-                source_url = book.source_url
-                if source_url_text.lower() == "null":
-                    source_url = None
-                elif source_url_text:
-                    source_url = source_url_text
-                updated_book = Book(
-                    book_id=book_id,
-                    title=title,
-                    price=price,
-                    currency=book.currency,
-                    availability=availability,
-                    source_url=source_url,
-                )
                 try:
+                    book = get_book_byId(book_id)
+                    if not book:
+                        print("Can't find the book")
+                        continue
+                    print("Current book record:", book)
+                    print(
+                        "Leave blank to keep a value. Use 'null' to clear feilds(only soure url allowd to null)."
+                    )
+                    title = input("Enter the book title: ").strip() or book.title
+                    price_text = input("Enter the book price: ").strip()
+                    price = Decimal(price_text) if price_text else book.price
+                    availability_index = input(
+                        "Availability (1 = In stock, 0 = Out of stock): "
+                    ).strip()
+
+                    availability = book.availability
+                    if availability_index == "1":
+                        availability = "In stock"
+                    elif availability_index == "0":
+                        availability = "Out of stock"
+                    elif availability_index:
+                        print("Invalid availability.")
+                        continue
+                    source_url_text = input("Enter the book source URL: ").strip()
+                    source_url = book.source_url
+                    if source_url_text.lower() == "null":
+                        source_url = None
+                    elif source_url_text:
+                        source_url = source_url_text
+                    updated_book = Book(
+                        book_id=book_id,
+                        title=title,
+                        price=price,
+                        currency=book.currency,
+                        availability=availability,
+                        source_url=source_url,
+                    )
+
                     update_book(book_id, updated_book)
-                except Exception as error:
-                    print(f"Something went wrong\nerror: {error}")
+                except JSONDecodeError:
+                    print("The books database contains invalid JSON.")
+                except InvalidOperation:
+                    print("Invalid price in the input or stored book.")
+                except (ValueError, TypeError, KeyError) as error:
+                    print(f"Invalid book details: {error}")
+                except OSError as error:
+                    print(f"Failed to read or update the book: {error}")
             case "6":
                 book_id = input("Enter the book id: ").strip()
                 try:
