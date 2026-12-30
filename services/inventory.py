@@ -4,11 +4,8 @@ from storage import json_storage
 
 def add_book(book: Book):
     book_record = book.to_dict()
-    try:
-        json_storage.add_book(book_record)
-        print("Saved Book sucessfully...")
-    except Exception as error:
-        print(f"Something went wrong\nerror: {error}")
+    json_storage.add_book(book_record)
+    print("Saved Book sucessfully...")
 
 
 def view_all_books(page, page_size=10) -> int:

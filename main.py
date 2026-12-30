@@ -85,24 +85,30 @@ def main():
                     print(f"Failed to save the book: {error}")
 
             case "3":
-                page = 1
-                page_size = 10
-                total_pages = view_all_books(page, page_size)
-                while total_pages > 0:
-                    choice = input("Enter your choise: ").strip().upper()
-                    match choice:
-                        case "N":
-                            page += 1
-                        case "P":
-                            page -= 1
-                        case "Q":
-                            break
-                        case _:
-                            print("Invalid choise")
-                    try:
+                try:
+                    page = 1
+                    page_size = 10
+                    total_pages = view_all_books(page, page_size)
+                    while total_pages > 0:
+                        choice = input("Enter your choise: ").strip().upper()
+                        match choice:
+                            case "N":
+                                page += 1
+                            case "P":
+                                page -= 1
+                            case "Q":
+                                break
+                            case _:
+                                print("Invalid choise")
                         view_all_books(page, page_size)
-                    except Exception as error:
-                        print(f"Something went wrong\nerror: {error}")
+                except JSONDecodeError:
+                    print("The books database contains invalid JSON.")
+                except InvalidOperation:
+                    print("A stored book contains an invalid price.")
+                except (ValueError, TypeError, KeyError) as error:
+                    print(f"Invalid book data: {error}")
+                except OSError as error:
+                    print(f"Failed to read the books database: {error}")
 
             case "4":
                 search_title = input("Search text : ").strip()
