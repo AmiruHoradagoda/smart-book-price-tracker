@@ -188,8 +188,16 @@ def main():
                 book_id = input("Enter the book id: ").strip()
                 try:
                     book = delete_book(book_id)
-                    print(f"{book} is deleted sucessfully...")
-                except (ValueError, OSError) as error:
+                    print(f"{book} was deleted successfully.")
+                except JSONDecodeError:
+                    print("The books database contains invalid JSON.")
+                except InvalidOperation:
+                    print("The book record contains an invalid price.")
+                except (TypeError, KeyError) as error:
+                    print(f"Invalid book data: {error}")
+                except ValueError as error:
+                    print(error)
+                except OSError as error:
                     print(f"Failed to delete book: {error}")
             case "0":
                 print("Exiting...")

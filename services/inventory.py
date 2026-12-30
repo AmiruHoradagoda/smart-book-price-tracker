@@ -50,6 +50,10 @@ def update_book(book_id: str, update_book: Book):
     print("Book updated successfully.")
 
 
-def delete_book(book_id: str):
-    deleted_book = json_storage.delete_book(book_id)
-    return Book.from_dict(deleted_book)
+def delete_book(book_id: str) -> Book:
+    book = get_book_byId(book_id)
+    if book is None:
+        raise ValueError(f"Book not found: {book_id}")
+
+    json_storage.delete_book(book_id)
+    return book

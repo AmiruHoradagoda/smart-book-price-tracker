@@ -78,7 +78,7 @@ def delete_book(book_id: str) -> BookRecord:
     for index, brecorde in enumerate(book_records):
         if brecorde["id"] == book_id:
             deleted_book = book_records.pop(index)
-        with open(BOOKS_FILE, "w", encoding="utf-8") as books_file:
-            json.dump(book_records, books_file, indent=4, ensure_ascii=False)
-        return deleted_book
+            with open(BOOKS_FILE, "w", encoding="utf-8") as books_file:
+                json.dump(book_records, books_file, indent=4, ensure_ascii=False)
+            return deleted_book
     raise ValueError(f"Book not found: {book_id}")
