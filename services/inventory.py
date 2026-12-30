@@ -33,6 +33,10 @@ def view_all_books(page, page_size=10) -> int:
     return total_pages
 
 
+def get_all_books() -> list[Book]:
+    return [Book.from_dict(record) for record in json_storage.get_all_books()]
+
+
 def get_book_byId(book_id: str) -> Book | None:
     brecord = json_storage.get_book_byId(book_id)
     if brecord is None:

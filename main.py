@@ -1,19 +1,61 @@
 from decimal import Decimal, InvalidOperation
 from json import JSONDecodeError
+from pathlib import Path
 from uuid import uuid4
 
 from exceptions.custom_exceptions import ScrapingError
+from exporters.base_exporter import BaseExporter
+from exporters.csv_exporter import CsvExporter
+from exporters.text_exporter import TextExporter
 from models.book import Book
 from services.inventory import (
     add_book,
     delete_book,
+    get_all_books,
     get_book_byId,
     search_books,
     update_book,
     view_all_books,
 )
+from services.report import generate_summary
 from services.scraper import BookScraper
 from storage import json_storage
+
+
+def export_report() -> None:
+
+    print("\n===== EXPORT REPORT =====")
+    print("1. CSV")
+    print("2. TXT")
+
+    choice = input("Select format: ").strip()
+
+    exporter: BaseExporter
+
+    match choice:
+        case "1":
+            exporter = CsvExporter()
+            file_path = Path("reports/summary.csv")
+
+        case "2":
+            exporter = TextExporter()
+            file_path = Path("reports/summary.txt")
+
+        case _:
+            print("Invalid choice.")
+            return
+
+    try:
+        books = get_all_books()
+
+        summary = generate_summary(books)
+
+        exporter.export(summary, file_path)
+
+        print(f"Report exported to: {file_path}")
+
+    except (OSError, ValueError) as error:
+        print(f"Export failed: {error}")
 
 
 def main():
@@ -199,6 +241,8 @@ def main():
                     print(error)
                 except OSError as error:
                     print(f"Failed to delete book: {error}")
+            case "7":
+                export_report()
             case "0":
                 print("Exiting...")
                 break
