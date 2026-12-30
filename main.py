@@ -1,4 +1,5 @@
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
+from json import JSONDecodeError
 from uuid import uuid4
 
 from exceptions.custom_exceptions import ScrapingError
@@ -48,30 +49,41 @@ def main():
             case "1":
                 print("Scrape Books selected.")
             case "2":
-                book_id = str(uuid4())
-                title = input("Enter the book title: ")
-                price = Decimal(input("Enter the book price: ").strip())
-                currency = "LKR"
-                availability_index = input(
-                    "Availability (1 = In stock, 0 = Out of stock): "
-                ).strip()
-                if availability_index not in {"0", "1"}:
-                    print("Availability must be 1 or 0.")
-                    continue
-                availability = (
-                    "In stock" if availability_index == "1" else "Out of stock"
-                )
-                source_url = input("Enter the book source_url: ").strip()
-                book = Book(
-                    book_id=book_id,
-                    title=title,
-                    price=price,
-                    currency=currency,
-                    availability=availability,
-                    source_url=source_url or None,
-                )
+                try:
+                    book_id = str(uuid4())
+                    title = input("Enter the book title: ")
+                    price = Decimal(input("Enter the book price: ").strip())
+                    currency = "LKR"
+                    availability_index = input(
+                        "Availability (1 = In stock, 0 = Out of stock): "
+                    ).strip()
+                    if availability_index not in {"0", "1"}:
+                        print("Availability must be 1 or 0.")
+                        continue
+                    availability = (
+                        "In stock" if availability_index == "1" else "Out of stock"
+                    )
+                    source_url = input("Enter the book source_url: ").strip()
+                    book = Book(
+                        book_id=book_id,
+                        title=title,
+                        price=price,
+                        currency=currency,
+                        availability=availability,
+                        source_url=source_url or None,
+                    )
 
-                add_book(book)
+                    add_book(book)
+
+                except InvalidOperation:
+                    print("Invalid price. Enter a number such as 1250.50.")
+                except JSONDecodeError:
+                    print("The books database contains invalid JSON.")
+                except ValueError as error:
+                    print(f"Invalid book details: {error}")
+                except OSError as error:
+                    print(f"Failed to save the book: {error}")
+
             case "3":
                 page = 1
                 page_size = 10
@@ -87,7 +99,10 @@ def main():
                             break
                         case _:
                             print("Invalid choise")
-                    view_all_books(page, page_size)
+                    try:
+                        view_all_books(page, page_size)
+                    except Exception as error:
+                        print(f"Something went wrong\nerror: {error}")
 
             case "4":
                 search_title = input("Search text : ").strip()
@@ -135,7 +150,10 @@ def main():
                     availability=availability,
                     source_url=source_url,
                 )
-                update_book(book_id, updated_book)
+                try:
+                    update_book(book_id, updated_book)
+                except Exception as error:
+                    print(f"Something went wrong\nerror: {error}")
             case "6":
                 book_id = input("Enter the book id: ").strip()
                 try:
